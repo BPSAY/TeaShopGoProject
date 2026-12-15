@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeaShop — презентация проекта</title>
+<style>
+  :root {
+    --bg: #101712;
+    --bg-soft: #17201a;
+    --panel: #1c2820;
+    --panel-2: #223027;
+    --line: #33443a;
+    --text: #e9f0e7;
+    --muted: #a8b8a4;
+    --accent: #8fbf6f;
+    --accent-2: #e2a45c;
+    --accent-3: #7fc4b8;
+    --danger: #e07a6b;
+    --mono: "Cascadia Code", Consolas, "JetBrains Mono", monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow: hidden;
+    background-image:
+      radial-gradient(1100px 500px at 85% -10%, rgba(143,191,111,0.10), transparent 60%),
+      radial-gradient(900px 520px at -10% 110%, rgba(226,164,92,0.08), transparent 60%);
+  }
+  .deck { position: relative; width: 100vw; height: 100vh; height: 100dvh; }
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    padding: clamp(20px, 4.2vh, 52px) clamp(22px, 4.5vw, 72px) 86px;
+    opacity: 0; transform: translateY(14px);
+    transition: opacity .35s ease, transform .35s ease;
+    pointer-events: none;
+    overflow: auto;
+  }
+  .slide.active { opacity: 1; transform: none; pointer-events: auto; }
+  .slide-num {
+    position: absolute; top: 18px; right: 26px;
+    font-family: var(--mono); font-size: 13px; color: var(--muted); letter-spacing: 1px;
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: clamp(11px, 1.4vw, 13px); font-weight: 600; letter-spacing: 2.2px;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .kicker::before { content: ""; width: 26px; height: 2px; background: var(--accent); display: inline-block; }
+  h1 {
+    font-size: clamp(30px, 5.4vw, 58px); line-height: 1.08; font-weight: 750;
+    margin: 12px 0 10px; letter-spacing: -0.5px;
+  }
+  h1 .grad {
+    background: linear-gradient(92deg, var(--accent), var(--accent-3) 55%, var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  h2 {
+    font-size: clamp(22px, 3.3vw, 36px); line-height: 1.15; font-weight: 720;
+    margin: 10px 0 14px; letter-spacing: -0.3px;
+  }
+  .sub { color: var(--muted); font-size: clamp(14px, 1.9vw, 19px); line-height: 1.55; max-width: 62ch; }
+  .badges { display: flex; flex-wrap: wrap; gap: 9px; margin: 16px 0 6px; }
+  .badge {
+    font-family: var(--mono); font-size: clamp(11px, 1.35vw, 13.5px);
+    padding: 7px 13px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(143,191,111,0.08); color: var(--text);
+  }
+  .badge.amber { background: rgba(226,164,92,0.10); }
+  .badge.teal  { background: rgba(127,196,184,0.10); }
+  ul.points { list-style: none; margin: 18px 0 0; display: grid; gap: 11px; }
+  ul.points li {
+    position: relative; padding: 12px 16px 12px 44px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    font-size: clamp(13.5px, 1.7vw, 17px); line-height: 1.5;
+  }
+  ul.points li::before {
+    content: "▸"; position: absolute; left: 17px; top: 11px;
+    color: var(--accent); font-size: 17px;
+  }
+  ul.points li b { color: var(--accent); font-weight: 650; }
+  ul.points li .mono { color: var(--accent-2); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .card h3 {
+    font-size: clamp(15px, 1.9vw, 19px); font-weight: 680; margin-bottom: 4px;
+    display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+  }
+  .card .port {
+    font-family: var(--mono); font-size: 12px; color: var(--bg);
+    background: var(--accent); border-radius: 6px; padding: 2px 8px; font-weight: 600;
+  }
+  .card .db {
+    font-family: var(--mono); font-size: clamp(11px, 1.3vw, 12.5px); color: var(--accent-3);
+    margin: 2px 0 8px;
+  }
+  .card p { color: var(--muted); font-size: clamp(12.5px, 1.5vw, 15px); line-height: 1.55; }
+  .card ul { margin: 8px 0 0 18px; color: var(--muted); font-size: clamp(12.5px, 1.5vw, 15px); line-height: 1.55; }
+  .card li { margin: 3px 0; }
+  .card li::marker { color: var(--accent); }
+  .flow {
+    display: flex; align-items: stretch; gap: 10px; margin-top: 18px; flex-wrap: wrap;
+  }
+  .flow .node {
+    flex: 1 1 150px; text-align: center;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 13px 12px;
+  }
+  .flow .node .t { font-weight: 660; font-size: clamp(13px, 1.6vw, 16px); }
+  .flow .node .d { color: var(--muted); font-size: clamp(11px, 1.3vw, 13px); margin-top: 4px; line-height: 1.45; }
+  .flow .node.hot {
+    border-color: var(--accent); background: rgba(143,191,111,0.12);
+    box-shadow: 0 0 0 1px rgba(143,191,111,0.25), 0 10px 30px rgba(143,191,111,0.12);
+  }
+  .flow .arrow {
+    align-self: center; color: var(--accent); font-size: 22px; font-weight: 700;
+    flex: 0 0 auto;
+  }
+  .mini-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: clamp(11.5px, 1.4vw, 14.5px); }
+  .mini-table th, .mini-table td {
+    border: 1px solid var(--line); padding: 8px 11px; text-align: left; vertical-align: top;
+  }
+  .mini-table th { background: var(--panel-2); color: var(--accent); font-weight: 620; }
+  .mini-table td { background: var(--panel); color: var(--muted); }
+  .mini-table td .mono, .mono { font-family: var(--mono); color: var(--accent-2); }
+  .steps { display: grid; gap: 10px; margin-top: 14px; }
+  .step {
+    display: flex; gap: 13px; align-items: flex-start;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px;
+  }
+  .step .n {
+    flex: 0 0 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: var(--bg); font-weight: 750;
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+  }
+  .step .body { font-size: clamp(12.5px, 1.55vw, 15.5px); line-height: 1.5; color: var(--muted); }
+  .step .body b { color: var(--text); }
+  .step .body .mono { color: var(--accent-2); }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .pill {
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px;
+    background: var(--panel); font-size: clamp(12px, 1.5vw, 15px); color: var(--muted);
+  }
+  .pill b { color: var(--accent); display: block; font-size: clamp(13px, 1.6vw, 16px); margin-bottom: 2px; }
+  .callout {
+    margin-top: 16px; padding: 13px 17px; border-radius: 12px;
+    border: 1px solid rgba(226,164,92,0.45); background: rgba(226,164,92,0.10);
+    color: var(--text); font-size: clamp(12.5px, 1.55vw, 15.5px); line-height: 1.55;
+  }
+  .callout b { color: var(--accent-2); }
+  .quote {
+    margin-top: auto; padding-top: 18px; color: var(--muted);
+    font-size: clamp(12px, 1.45vw, 14.5px); font-style: italic;
+  }
+  /* footer nav */
+  .nav {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 64px;
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    background: linear-gradient(180deg, rgba(16,23,18,0), rgba(16,23,18,0.92) 45%);
+    z-index: 50;
+  }
+  .nav button {
+    font-family: var(--sans); font-size: 15px; font-weight: 600;
+    color: var(--text); background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 9px 18px; cursor: pointer; transition: all .15s;
+  }
+  .nav button:hover { border-color: var(--accent); color: var(--accent); }
+  .nav button:disabled { opacity: 0.35; cursor: default; }
+  .dots { display: flex; gap: 8px; align-items: center; }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--line);
+    cursor: pointer; transition: all .2s;
+  }
+  .dot.active { background: var(--accent); transform: scale(1.35); }
+  .counter { font-family: var(--mono); font-size: 13px; color: var(--muted); min-width: 52px; text-align: center; }
+  .brandbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 5px; z-index: 60;
+    background: linear-gradient(90deg, var(--accent), var(--accent-3), var(--accent-2));
+    background-size: 200% 100%;
+    animation: slide-grad 12s linear infinite;
+  }
+  @keyframes slide-grad { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
+  .footer-note {
+    position: fixed; right: 22px; bottom: 22px; z-index: 55;
+    font-size: 11.5px; color: var(--muted); opacity: 0.8;
+    font-family: var(--mono);
+  }
+  @media (max-width: 860px) {
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .flow .arrow { display: none; }
+  }
+  @media print {
+    body { overflow: visible; background: var(--bg); }
+    .deck { height: auto; }
+    .slide {
+      position: static; opacity: 1; transform: none; pointer-events: auto;
+      min-height: 100vh; page-break-after: always;
+    }
+    .nav, .footer-note, .brandbar { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="brandbar"></div>
+
+<div class="deck">
+
+  <!-- ========== SLIDE 1 ========== -->
+  <section class="slide active" id="s1">
+    <div class="slide-num">01 · Введение</div>
+    <div class="kicker">Учебный проект · Go · микросервисы</div>
+    <h1><span class="grad">TeaShop</span> — интернет-магазин чая</h1>
+    <p class="sub">
+      Онлайн-магазин чая и чайных аксессуаров: микросервисная архитектура на Go,
+      шесть независимых сервисов с отдельными базами данных Microsoft SQL Server,
+      единая точка входа — API Gateway с JWT-авторизацией.
+    </p>
+    <div class="badges">
+      <span class="badge">Go 1.22+</span>
+      <span class="badge">chi · net/http</span>
+      <span class="badge amber">JWT (HS256) · bcrypt</span>
+      <span class="badge teal">MS SQL Server · SSMS 21</span>
+      <span class="badge">6 микросервисов + API Gateway</span>
+    </div>
+    <ul class="points">
+      <li><b>Database-per-service:</b> 6 отдельных баз SQL Server, <b>8 таблиц</b>; связи между базами — логические (REF по id), внешние ключи только внутри базы.</li>
+      <li><b>4 роли:</b> гость → покупатель (<span class="mono">customer</span>) → менеджер (<span class="mono">manager</span>) → администратор (<span class="mono">admin</span>).</li>
+      <li><b>Полный цикл магазина:</b> каталог → корзина → заказ → оплата (webhook) → отзывы; встроенный веб-интерфейс для демо + коллекция Postman.</li>
+    </ul>
+    <div class="quote">Документация: docs/tea_shop_project.md — ER-диаграмма, все эндпоинты, сценарии для каждой роли.</div>
+  </section>
+
+  <!-- ========== SLIDE 2 ========== -->
+  <section class="slide" id="s2">
+    <div class="slide-num">02 · Движок</div>
+    <div class="kicker">Как это работает</div>
+    <h2>API Gateway — «движок» системы</h2>
+    <p class="sub">
+      Клиенты видят один сервер на порту <span class="mono" style="color:var(--accent-2)">:8080</span>.
+      Шлюз маршрутизирует запросы к сервисам (reverse proxy), проверяет JWT, раздаёт веб-интерфейс
+      и скрывает внутренние эндпоинты.
+    </p>
+    <div class="flow">
+      <div class="node"><div class="t">Клиент</div><div class="d">браузер / Postman<br>Authorization: Bearer …</div></div>
+      <div class="arrow">→</div>
+      <div class="node hot"><div class="t">API Gateway :8080</div><div class="d">JWT · CORS · маршрутизация · логи · таймаут 30 с</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="t">Микросервисы :8081–8086</div><div class="d">user · catalog · cart<br>order · payment · review</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="t">6 баз SQL Server</div><div class="d">по базе на сервис<br>database-per-service</div></div>
+    </div>
+    <ul class="points">
+      <li><b>Маршрутизация:</b> <span class="mono">/api/auth/*, /api/users/* → user-service</span>, <span class="mono">/api/categories|products → catalog</span>, <span class="mono">/api/cart → cart</span>, <span class="mono">/api/orders → order</span>, <span class="mono">/api/payments → payment</span>, <span class="mono">…/reviews → review</span>.</li>
+      <li><b>JWT (HS256):</b> токен проверяется на шлюзе и повторно в каждом сервисе (defense-in-depth). Один общий секрет <span class="mono">JWT_SECRET</span> для всех процессов.</li>
+      <li><b>Приватность:</b> пути <span class="mono">/api/internal/*</span> (вызовы сервис-→-сервис) закрыты на шлюзе — возврат 404.</li>
+      <li><b>Webhook оплаты:</b> подпись HMAC-SHA256 (<span class="mono">transaction_id|order_id|amount|status</span>) проверяется на шлюзе и в payment-service; идемпотентность по <span class="mono">transaction_id</span>.</li>
+    </ul>
+    <div class="callout"><b>Плюс:</b> веб-шелл (SPA) встроен в бинарник шлюза через <span class="mono">go:embed</span> — каталог, корзина, оформление, оплата, отзывы и админ-панель доступны сразу в браузере.</div>
+  </section>
+
+  <!-- ========== SLIDE 3 ========== -->
+  <section class="slide" id="s3">
+    <div class="slide-num">03 · Микросервисы</div>
+    <div class="kicker">Часть 1 · пользователи · каталог · корзина</div>
+    <h2>Микросервисы 1–3</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. user-service <span class="port">:8081</span></h3>
+        <div class="db">user_db · таблица users</div>
+        <p>Аутентификация и управление пользователями.</p>
+        <ul>
+          <li>регистрация и вход, bcrypt-хеши паролей</li>
+          <li>JWT: access (24 ч) + refresh (7 дней)</li>
+          <li>профиль <span class="mono">/api/auth/me</span></li>
+          <li>админ: список, смена ролей, удаление</li>
+          <li>внутренний <span class="mono">/api/internal/users/{id}</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. catalog-service <span class="port">:8082</span></h3>
+        <div class="db">catalog_db · categories, products</div>
+        <p>Каталог товаров и категорий.</p>
+        <ul>
+          <li>дерево категорий (parent_id)</li>
+          <li>товары: цена, вес, остаток, картинка</li>
+          <li>фильтры, пагинация, публичное чтение</li>
+          <li>менеджер/админ: создание, изменение, остатки</li>
+          <li>резервирование остатков для заказов</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3. cart-service <span class="port">:8083</span></h3>
+        <div class="db">cart_db · cart_items</div>
+        <p>Корзина покупателя.</p>
+        <ul>
+          <li>добавление, изменение количества, удаление</li>
+          <li>расчёт итога по позициям</li>
+          <li>при добавлении вызывает catalog-service по внутреннему API — проверяет существование и цену товара</li>
+          <li>корзина привязана к пользователю через JWT</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><b>Правило:</b> у каждого сервиса — своя база и свои таблицы. Чужие данные недоступны по SQL — только через внутренние HTTP-вызовы <span class="mono">/api/internal/…</span>.</div>
+  </section>
+
+  <!-- ========== SLIDE 4 ========== -->
+  <section class="slide" id="s4">
+    <div class="slide-num">04 · Микросервисы</div>
+    <div class="kicker">Часть 2 · заказы · оплата · отзывы</div>
+    <h2>Микросервисы 4–6</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>4. order-service <span class="port">:8084</span></h3>
+        <div class="db">order_db · orders, order_items</div>
+        <p>Оформление и жизненный цикл заказа.</p>
+        <ul>
+          <li>заказ создаётся из корзины (cart → order)</li>
+          <li>статусы: <span class="mono">new → paid → processing → shipped → delivered</span>, отмена из new/paid</li>
+          <li>доставка: <span class="mono">courier / pickup / express</span></li>
+          <li>резерв остатков в catalog при заказе, возврат при отмене</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>5. payment-service <span class="port">:8085</span></h3>
+        <div class="db">payment_db · payments</div>
+        <p>Платежи и взаимодействие с провайдером.</p>
+        <ul>
+          <li>методы: <span class="mono">card / sbp / cash_on_delivery</span></li>
+          <li>статусы: <span class="mono">pending / paid / failed / refunded</span></li>
+          <li>webhook от «провайдера»: проверка HMAC, идемпотентность по transaction_id</li>
+          <li>успех → заказ становится paid (вызов order-service)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>6. review-service <span class="port">:8086</span></h3>
+        <div class="db">review_db · reviews</div>
+        <p>Отзывы и рейтинги товаров.</p>
+        <ul>
+          <li>оценка 1–5 + текст отзыва</li>
+          <li>средний рейтинг по товару</li>
+          <li>товар проверяется через catalog-service</li>
+          <li>чтение публичное, запись — по JWT</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pill-row">
+      <div class="pill"><b>Связи «по id»</b>user_id, product_id, order_id — логические REF между базами</div>
+      <div class="pill"><b>Защита</b>роли проверяются на шлюзе и в каждом сервисе</div>
+      <div class="pill"><b>Надёжность</b>идемпотентный webhook, откат платежа при сбое синхронизации</div>
+    </div>
+  </section>
+
+  <!-- ========== SLIDE 5 ========== -->
+  <section class="slide" id="s5">
+    <div class="slide-num">05 · Итоги</div>
+    <div class="kicker">Запуск и результат</div>
+    <h2>Как запустить и что получилось</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="body"><b>Базы данных.</b> <span class="mono">scripts/Setup-Teashop.ps1</span> — создаёт 6 баз, таблицы, начальные данные и <span class="mono">.env</span> (или выполнить <span class="mono">database/init_all_databases.sql</span> в SSMS).</div></div>
+      <div class="step"><div class="n">2</div><div class="body"><b>Запуск.</b> <span class="mono">scripts/Start-Teashop.ps1</span> — собирает и поднимает 6 сервисов + шлюз (либо всё одной командой: <span class="mono">Run-Teashop.ps1</span>).</div></div>
+      <div class="step"><div class="n">3</div><div class="body"><b>Демо.</b> <span class="mono">scripts/Demo-Teashop.ps1</span> — сквозной сценарий: гость → регистрация → каталог → корзина → заказ → оплата (webhook) → отзыв → админ; проверка: <span class="mono">curl localhost:8080/health</span>.</div></div>
+    </div>
+    <div class="pill-row">
+      <div class="pill"><b>6 сервисов + шлюз</b>каждый со своим портом 8080–8086</div>
+      <div class="pill"><b>6 баз · 8 таблиц</b>database-per-service, без общих таблиц</div>
+      <div class="pill"><b>4 роли · JWT HS256</b>customer / manager / admin</div>
+      <div class="pill"><b>30+ эндпоинтов</b>+ Postman, тесты, демо-интерфейс</div>
+    </div>
+    <div class="callout"><b>Итог:</b> проект закрывает все требования учебного задания — Go, микросервисы, отдельные базы, ER-диаграмма на 8 таблиц, полное описание API и сценарии для всех ролей.</div>
+    <div class="quote">Навигация: ← / → — переключение слайдов · F — полный экран · P — печать/сохранение в PDF.</div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button id="btnPrev">‹ Назад</button>
+  <div class="dots" id="dots"></div>
+  <div class="counter" id="counter">1 / 5</div>
+  <button id="btnNext">Далее ›</button>
+</div>
+<div class="footer-note">TeaShop · Go microservices</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var dotsBox = document.getElementById("dots");
+  var counter = document.getElementById("counter");
+  var btnPrev = document.getElementById("btnPrev");
+  var btnNext = document.getElementById("btnNext");
+  var current = 0;
+
+  slides.forEach(function (_, i) {
+    var d = document.createElement("div");
+    d.className = "dot" + (i === 0 ? " active" : "");
+    d.addEventListener("click", function () { go(i); });
+    dotsBox.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsBox.children);
+
+  function go(i) {
+    if (i < 0) i = 0;
+    if (i > slides.length - 1) i = slides.length - 1;
+    slides[current].classList.remove("active");
+    dots[current].classList.remove("active");
+    current = i;
+    slides[current].classList.add("active");
+    dots[current].classList.add("active");
+    counter.textContent = (current + 1) + " / " + slides.length;
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current === slides.length - 1;
+  }
+
+  btnPrev.addEventListener("click", function () { go(current - 1); });
+  btnNext.addEventListener("click", function () { go(current + 1); });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); go(current + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(current - 1); }
+    else if (e.key === "Home") { go(0); }
+    else if (e.key === "End") { go(slides.length - 1); }
+    else if (e.key === "f" || e.key === "F" || e.key === "а" || e.key === "А") {
+      if (!document.fullscreenElement) { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+      else { document.exitFullscreen && document.exitFullscreen(); }
+    }
+    else if (e.key === "p" || e.key === "P" || e.key === "з" || e.key === "З") { window.print(); }
+  });
+
+  // swipe (touch)
+  var x0 = null;
+  document.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 45) { dx < 0 ? go(current + 1) : go(current - 1); }
+    x0 = null;
+  }, { passive: true });
+
+  go(0);
+})();
+</script>
+</body>
+</html>

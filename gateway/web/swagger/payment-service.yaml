@@ -1,0 +1,179 @@
+openapi: 3.0.3
+info:
+  title: TeaShop — payment-service API
+  description: |
+    Платежи (база `payment_db`, таблица `payments`).
+    Все запросы идут через **API Gateway** (`http://localhost:8080`).
+    Подтверждение оплаты приходит webhook'ом с подписью HMAC-SHA256 от
+    `transaction_id|order_id|amount|status`; идемпотентность по `transaction_id`.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: API Gateway (единая точка входа)
+tags:
+  - name: payments
+    description: Платежи
+  - name: webhook
+    description: Webhook платёжного провайдера
+paths:
+  /api/payments:
+    post:
+      tags: [payments]
+      summary: Создать платёж по заказу
+      description: Возвращает данные платежа (в т.ч. ссылку на оплату).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePaymentRequest'
+      responses:
+        '201':
+          description: Платёж создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Заказ не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/payments/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer, format: int64 }
+    get:
+      tags: [payments]
+      summary: Статус платежа по id (customer, manager, admin)
+      responses:
+        '200':
+          description: Платёж
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/orders/{id}/payment:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer, format: int64 }
+    get:
+      tags: [payments]
+      summary: Платёж по заказу
+      responses:
+        '200':
+          description: Платёж
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/payments/webhook:
+    post:
+      tags: [webhook]
+      summary: Webhook провайдера (paid / failed)
+      description: |
+        Публичный эндпоинт (без JWT): подпись `signature` = HMAC-SHA256 (hex) от строки
+        `transaction_id|order_id|amount|status` общим секретом. Повторная доставка с тем же
+        `transaction_id` ничего не меняет (идемпотентность). При `paid` заказ переводится в `paid`.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebhookRequest'
+      responses:
+        '200':
+          description: Уведомление обработано
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: INVALID_SIGNATURE — подпись отсутствует или неверна
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: 'Access-токен: Authorization: Bearer <access_token>'
+  responses:
+    BadRequest:
+      description: VALIDATION_ERROR / BAD_REQUEST
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unauthorized:
+      description: UNAUTHORIZED / INVALID_TOKEN
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: NOT_FOUND
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    Payment:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        order_id: { type: integer, format: int64 }
+        amount: { type: number, format: double }
+        method: { type: string, enum: [card, sbp, cash_on_delivery] }
+        status: { type: string, enum: [pending, paid, failed, refunded] }
+        transaction_id: { type: string }
+        paid_at: { type: string, format: date-time, nullable: true }
+        payment_url: { type: string, description: 'Возвращается при создании' }
+    CreatePaymentRequest:
+      type: object
+      required: [order_id, method]
+      properties:
+        order_id: { type: integer, format: int64 }
+        method: { type: string, enum: [card, sbp, cash_on_delivery] }
+    WebhookRequest:
+      type: object
+      required: [transaction_id, order_id, status, amount, signature]
+      properties:
+        transaction_id: { type: string }
+        order_id: { type: integer, format: int64 }
+        status: { type: string, enum: [paid, failed] }
+        amount: { type: number, format: double }
+        signature: { type: string, description: 'HMAC-SHA256 (hex) от transaction_id|order_id|amount|status' }
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+security:
+  - bearerAuth: []

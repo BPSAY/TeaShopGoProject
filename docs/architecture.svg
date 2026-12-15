@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="790" viewBox="0 0 1280 790" font-family="Inter, Arial, sans-serif">
+<defs>
+  <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#7a8a85" />
+  </marker>
+</defs>
+<rect width="100%" height="100%" fill="#F7FAF8"/>
+<text x="640" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#1f3d2e">TeaShop architecture (Go, microservices)</text>
+<text x="640" y="50" text-anchor="middle" font-size="12" fill="#5f6f6a">6 Go microservices, each with its own database (database-per-service). Separate databases — not shared tables.</text>
+
+<rect x="20" y="70" width="190" height="640" rx="12" fill="#eef6f1" stroke="#cfe0d6"/>
+<text x="115" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#2f5f45">CLIENTS</text>
+<rect x="245" y="70" width="130" height="640" rx="12" fill="#f3f7f5" stroke="#d7e3dc"/>
+<text x="310" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#2f5f45">GATEWAY</text>
+<rect x="410" y="70" width="560" height="640" rx="12" fill="#f6faf8" stroke="#d7e3dc"/>
+<text x="690" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#2f5f45">MICROSERVICES (Go)</text>
+<text x="690" y="108" text-anchor="middle" font-size="10" fill="#6b7f78">6 services · each owns its database</text>
+<rect x="1005" y="70" width="255" height="640" rx="12" fill="#eef6f1" stroke="#cfe0d6"/>
+<text x="1132" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#2f5f45">DATABASES / EXTERNAL</text>
+<rect x="40" y="140" width="150" height="70" rx="10" fill="#dff0e6" stroke="#7fb59a" stroke-width="1.4"/>
+<text x="115.0" y="171.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2d2a">Customer</text>
+<text x="115.0" y="187.0" text-anchor="middle" font-size="9" fill="#556a63">website</text>
+<rect x="40" y="270" width="150" height="70" rx="10" fill="#dff0e6" stroke="#7fb59a" stroke-width="1.4"/>
+<text x="115.0" y="301.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2d2a">Mobile</text>
+<text x="115.0" y="317.0" text-anchor="middle" font-size="9" fill="#556a63">app</text>
+<rect x="40" y="400" width="150" height="70" rx="10" fill="#fff3d6" stroke="#e0c06a" stroke-width="1.4"/>
+<text x="115.0" y="431.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2d2a">Panel</text>
+<text x="115.0" y="447.0" text-anchor="middle" font-size="9" fill="#556a63">manager</text>
+<rect x="40" y="530" width="150" height="70" rx="10" fill="#fde9d9" stroke="#e3b08a" stroke-width="1.4"/>
+<text x="115.0" y="561.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2d2a">Panel</text>
+<text x="115.0" y="577.0" text-anchor="middle" font-size="9" fill="#556a63">administrator</text>
+<rect x="260" y="330" width="100" height="130" rx="10" fill="#d9ede3" stroke="#5f9f80" stroke-width="1.4"/>
+<text x="310.0" y="391.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2d2a">API</text>
+<text x="310.0" y="407.0" text-anchor="middle" font-size="10" fill="#556a63">Gateway (Go)</text>
+<path d="M 190,175 L 225,175 L 225,395 L 260,395" fill="none" stroke="#7a9a8a" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 190,305 L 225,305 L 225,395 L 260,395" fill="none" stroke="#7a9a8a" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 190,435 L 225,435 L 225,395 L 260,395" fill="none" stroke="#7a9a8a" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 190,565 L 225,565 L 225,395 L 260,395" fill="none" stroke="#7a9a8a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="440" y="130" width="230" height="62" rx="9" fill="#eef6ff" stroke="#9bb5d6" stroke-width="1.4"/>
+<text x="555.0" y="157.0" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2d2a">1. User Service</text>
+<text x="555.0" y="173.0" text-anchor="middle" font-size="10" fill="#556a63">Go · auth/users</text>
+<rect x="440" y="220" width="230" height="62" rx="9" fill="#eef9f2" stroke="#9fc5aa" stroke-width="1.4"/>
+<text x="555.0" y="247.0" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2d2a">2. Catalog Service</text>
+<text x="555.0" y="263.0" text-anchor="middle" font-size="10" fill="#556a63">Go · categories/products</text>
+<rect x="440" y="310" width="230" height="62" rx="9" fill="#fff8ee" stroke="#e0c78f" stroke-width="1.4"/>
+<text x="555.0" y="337.0" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2d2a">3. Cart Service</text>
+<text x="555.0" y="353.0" text-anchor="middle" font-size="10" fill="#556a63">Go · cart</text>
+<rect x="440" y="400" width="230" height="62" rx="9" fill="#f7f2fb" stroke="#c5aee0" stroke-width="1.4"/>
+<text x="555.0" y="427.0" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2d2a">4. Order Service</text>
+<text x="555.0" y="443.0" text-anchor="middle" font-size="10" fill="#556a63">Go · orders</text>
+<rect x="440" y="490" width="230" height="62" rx="9" fill="#fef3f2" stroke="#e3b2ac" stroke-width="1.4"/>
+<text x="555.0" y="517.0" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2d2a">5. Payment Service</text>
+<text x="555.0" y="533.0" text-anchor="middle" font-size="10" fill="#556a63">Go · payments</text>
+<rect x="440" y="580" width="230" height="62" rx="9" fill="#f2f8f7" stroke="#a8cfc6" stroke-width="1.4"/>
+<text x="555.0" y="607.0" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2d2a">6. Review Service</text>
+<text x="555.0" y="623.0" text-anchor="middle" font-size="10" fill="#556a63">Go · reviews</text>
+<path d="M 360,395 L 400,395 L 400,161.0 L 440,161.0" fill="none" stroke="#8aa79a" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 360,395 L 400,395 L 400,251.0 L 440,251.0" fill="none" stroke="#8aa79a" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 360,395 L 400,395 L 400,341.0 L 440,341.0" fill="none" stroke="#8aa79a" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 360,395 L 400,395 L 400,431.0 L 440,431.0" fill="none" stroke="#8aa79a" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 360,395 L 400,395 L 400,521.0 L 440,521.0" fill="none" stroke="#8aa79a" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 360,395 L 400,395 L 400,611.0 L 440,611.0" fill="none" stroke="#8aa79a" stroke-width="1.5" marker-end="url(#arr)"/>
+<ellipse cx="805.0" cy="140" rx="75.0" ry="10" fill="#eef6ff" stroke="#9bb5d6" stroke-width="1.4"/>
+<rect x="730" y="140" width="150" height="42" fill="#eef6ff" stroke="none"/>
+<line x1="730" y1="140" x2="730" y2="182" stroke="#9bb5d6" stroke-width="1.4"/>
+<line x1="880" y1="140" x2="880" y2="182" stroke="#9bb5d6" stroke-width="1.4"/>
+<ellipse cx="805.0" cy="182" rx="75.0" ry="10" fill="#eef6ff" stroke="#9bb5d6" stroke-width="1.4"/>
+<ellipse cx="805.0" cy="140" rx="74.0" ry="9" fill="#eef6ff" stroke="none"/>
+<ellipse cx="805.0" cy="140" rx="75.0" ry="10" fill="none" stroke="#9bb5d6" stroke-width="1.4"/>
+<text x="805.0" y="163.0" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2d2a">user_db</text>
+<text x="805.0" y="177.0" text-anchor="middle" font-size="9" fill="#556a63">SQL Server</text>
+<ellipse cx="805.0" cy="230" rx="75.0" ry="10" fill="#eef9f2" stroke="#9fc5aa" stroke-width="1.4"/>
+<rect x="730" y="230" width="150" height="42" fill="#eef9f2" stroke="none"/>
+<line x1="730" y1="230" x2="730" y2="272" stroke="#9fc5aa" stroke-width="1.4"/>
+<line x1="880" y1="230" x2="880" y2="272" stroke="#9fc5aa" stroke-width="1.4"/>
+<ellipse cx="805.0" cy="272" rx="75.0" ry="10" fill="#eef9f2" stroke="#9fc5aa" stroke-width="1.4"/>
+<ellipse cx="805.0" cy="230" rx="74.0" ry="9" fill="#eef9f2" stroke="none"/>
+<ellipse cx="805.0" cy="230" rx="75.0" ry="10" fill="none" stroke="#9fc5aa" stroke-width="1.4"/>
+<text x="805.0" y="253.0" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2d2a">catalog_db</text>
+<text x="805.0" y="267.0" text-anchor="middle" font-size="9" fill="#556a63">SQL Server</text>
+<ellipse cx="805.0" cy="320" rx="75.0" ry="10" fill="#fff8ee" stroke="#e0c78f" stroke-width="1.4"/>
+<rect x="730" y="320" width="150" height="42" fill="#fff8ee" stroke="none"/>
+<line x1="730" y1="320" x2="730" y2="362" stroke="#e0c78f" stroke-width="1.4"/>
+<line x1="880" y1="320" x2="880" y2="362" stroke="#e0c78f" stroke-width="1.4"/>
+<ellipse cx="805.0" cy="362" rx="75.0" ry="10" fill="#fff8ee" stroke="#e0c78f" stroke-width="1.4"/>
+<ellipse cx="805.0" cy="320" rx="74.0" ry="9" fill="#fff8ee" stroke="none"/>
+<ellipse cx="805.0" cy="320" rx="75.0" ry="10" fill="none" stroke="#e0c78f" stroke-width="1.4"/>
+<text x="805.0" y="343.0" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2d2a">cart_db</text>
+<text x="805.0" y="357.0" text-anchor="middle" font-size="9" fill="#556a63">SQL Server</text>
+<ellipse cx="805.0" cy="410" rx="75.0" ry="10" fill="#f7f2fb" stroke="#c5aee0" stroke-width="1.4"/>
+<rect x="730" y="410" width="150" height="42" fill="#f7f2fb" stroke="none"/>
+<line x1="730" y1="410" x2="730" y2="452" stroke="#c5aee0" stroke-width="1.4"/>
+<line x1="880" y1="410" x2="880" y2="452" stroke="#c5aee0" stroke-width="1.4"/>
+<ellipse cx="805.0" cy="452" rx="75.0" ry="10" fill="#f7f2fb" stroke="#c5aee0" stroke-width="1.4"/>
+<ellipse cx="805.0" cy="410" rx="74.0" ry="9" fill="#f7f2fb" stroke="none"/>
+<ellipse cx="805.0" cy="410" rx="75.0" ry="10" fill="none" stroke="#c5aee0" stroke-width="1.4"/>
+<text x="805.0" y="433.0" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2d2a">order_db</text>
+<text x="805.0" y="447.0" text-anchor="middle" font-size="9" fill="#556a63">SQL Server</text>
+<ellipse cx="805.0" cy="500" rx="75.0" ry="10" fill="#fef3f2" stroke="#e3b2ac" stroke-width="1.4"/>
+<rect x="730" y="500" width="150" height="42" fill="#fef3f2" stroke="none"/>
+<line x1="730" y1="500" x2="730" y2="542" stroke="#e3b2ac" stroke-width="1.4"/>
+<line x1="880" y1="500" x2="880" y2="542" stroke="#e3b2ac" stroke-width="1.4"/>
+<ellipse cx="805.0" cy="542" rx="75.0" ry="10" fill="#fef3f2" stroke="#e3b2ac" stroke-width="1.4"/>
+<ellipse cx="805.0" cy="500" rx="74.0" ry="9" fill="#fef3f2" stroke="none"/>
+<ellipse cx="805.0" cy="500" rx="75.0" ry="10" fill="none" stroke="#e3b2ac" stroke-width="1.4"/>
+<text x="805.0" y="523.0" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2d2a">payment_db</text>
+<text x="805.0" y="537.0" text-anchor="middle" font-size="9" fill="#556a63">SQL Server</text>
+<ellipse cx="805.0" cy="590" rx="75.0" ry="10" fill="#f2f8f7" stroke="#a8cfc6" stroke-width="1.4"/>
+<rect x="730" y="590" width="150" height="42" fill="#f2f8f7" stroke="none"/>
+<line x1="730" y1="590" x2="730" y2="632" stroke="#a8cfc6" stroke-width="1.4"/>
+<line x1="880" y1="590" x2="880" y2="632" stroke="#a8cfc6" stroke-width="1.4"/>
+<ellipse cx="805.0" cy="632" rx="75.0" ry="10" fill="#f2f8f7" stroke="#a8cfc6" stroke-width="1.4"/>
+<ellipse cx="805.0" cy="590" rx="74.0" ry="9" fill="#f2f8f7" stroke="none"/>
+<ellipse cx="805.0" cy="590" rx="75.0" ry="10" fill="none" stroke="#a8cfc6" stroke-width="1.4"/>
+<text x="805.0" y="613.0" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2d2a">review_db</text>
+<text x="805.0" y="627.0" text-anchor="middle" font-size="9" fill="#556a63">SQL Server</text>
+<line x1="670" y1="161.0" x2="730" y2="161.0" stroke="#7a9a8a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="670" y1="251.0" x2="730" y2="251.0" stroke="#7a9a8a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="670" y1="341.0" x2="730" y2="341.0" stroke="#7a9a8a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="670" y1="431.0" x2="730" y2="431.0" stroke="#7a9a8a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="670" y1="521.0" x2="730" y2="521.0" stroke="#7a9a8a" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="670" y1="611.0" x2="730" y2="611.0" stroke="#7a9a8a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="1030" y="190" width="205" height="58" rx="10" fill="#f0f4ff" stroke="#9aaad6" stroke-width="1.4"/>
+<text x="1132.5" y="215.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2d2a">Payment gateway</text>
+<text x="1132.5" y="231.0" text-anchor="middle" font-size="9" fill="#556a63">YooKassa / Stripe</text>
+<rect x="1030" y="300" width="205" height="58" rx="10" fill="#f0f4ff" stroke="#9aaad6" stroke-width="1.4"/>
+<text x="1132.5" y="325.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2d2a">Email / SMS gateway</text>
+<text x="1132.5" y="341.0" text-anchor="middle" font-size="9" fill="#556a63">notifications</text>
+<rect x="1030" y="410" width="205" height="58" rx="10" fill="#f0f4ff" stroke="#9aaad6" stroke-width="1.4"/>
+<text x="1132.5" y="435.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2d2a">Delivery service</text>
+<text x="1132.5" y="451.0" text-anchor="middle" font-size="9" fill="#556a63">CDEK / Boxberry API</text>
+<rect x="1030" y="520" width="205" height="58" rx="10" fill="#fff8ee" stroke="#dcc89a" stroke-width="1.4"/>
+<text x="1132.5" y="545.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2d2a">S3 storage</text>
+<text x="1132.5" y="561.0" text-anchor="middle" font-size="9" fill="#556a63">product images</text>
+<line x1="670" y1="521" x2="1030" y2="219" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="880" y1="431" x2="1030" y2="329" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 670,521 L 960,521 L 960,219 L 1030,219" fill="none" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 670,431 L 950,431 L 950,439 L 1030,439" fill="none" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 670,251 L 970,251 L 970,549 L 1030,549" fill="none" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 670,161 L 980,161 L 980,329 L 1030,329" fill="none" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#arr)"/>
+
+<line x1="420" y1="700" x2="470" y2="700" stroke="#b7a3c9" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="478" y="704" font-size="10" fill="#6b6a7a">service-to-service interaction (HTTP/gRPC, REST) — as needed</text>
+<text x="640" y="740" text-anchor="middle" font-size="10" fill="#6b7f78">All clients go through the API Gateway. Each microservice is a separate Go application with its own database. There are no shared tables or a shared database.</text>
+<text x="640" y="756" text-anchor="middle" font-size="10" fill="#6b7f78">References between entities of different services are stored as ids and validated in service logic (no cross-DB FK).</text>
+</svg>

@@ -1,0 +1,169 @@
+openapi: 3.0.3
+info:
+  title: TeaShop — cart-service API
+  description: |
+    Корзина покупателя (база `cart_db`, таблица `cart_items`).
+    Все запросы идут через **API Gateway** (`http://localhost:8080`) и требуют JWT.
+    Товар проверяется через catalog-service (внутренний вызов).
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: API Gateway (единая точка входа)
+tags:
+  - name: cart
+    description: Корзина текущего пользователя
+paths:
+  /api/cart:
+    get:
+      tags: [cart]
+      summary: Текущая корзина (позиции + итог)
+      responses:
+        '200':
+          description: Корзина
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    delete:
+      tags: [cart]
+      summary: Очистить всю корзину
+      responses:
+        '200':
+          description: Корзина очищена
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/cart/items:
+    post:
+      tags: [cart]
+      summary: Добавить товар в корзину
+      description: Если товар уже в корзине — увеличивает количество. Товар проверяется в catalog-service.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddItemRequest'
+      responses:
+        '201':
+          description: Позиция добавлена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Товар не найден или неактивен
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/cart/items/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer, format: int64 }
+    patch:
+      tags: [cart]
+      summary: Изменить количество
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateItemRequest'
+      responses:
+        '200':
+          description: Обновлено
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [cart]
+      summary: Удалить позицию
+      responses:
+        '200':
+          description: Удалено
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: 'Access-токен: Authorization: Bearer <access_token>'
+  responses:
+    BadRequest:
+      description: VALIDATION_ERROR / BAD_REQUEST
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unauthorized:
+      description: UNAUTHORIZED / INVALID_TOKEN
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: NOT_FOUND
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    CartItem:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        user_id: { type: integer, format: int64 }
+        product_id: { type: integer, format: int64 }
+        quantity: { type: integer }
+        added_at: { type: string, format: date-time }
+        product_name: { type: string, description: 'Заполняется из catalog-service' }
+        price: { type: number, format: double, description: 'Цена из catalog-service' }
+        line_total: { type: number, format: double, description: 'price * quantity' }
+    CartResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartItem'
+        total: { type: number, format: double }
+    AddItemRequest:
+      type: object
+      required: [product_id, quantity]
+      properties:
+        product_id: { type: integer, format: int64 }
+        quantity: { type: integer, minimum: 1 }
+    UpdateItemRequest:
+      type: object
+      required: [quantity]
+      properties:
+        quantity: { type: integer, minimum: 1 }
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+security:
+  - bearerAuth: []

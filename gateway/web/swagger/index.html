@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeaShop API — Swagger</title>
+<link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css">
+<style>
+  :root {
+    --bg: #101712;
+    --panel: #1c2820;
+    --line: #33443a;
+    --text: #e9f0e7;
+    --muted: #a8b8a4;
+    --accent: #8fbf6f;
+    --accent-2: #e2a45c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+  header {
+    padding: 18px 26px 14px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(143,191,111,0.10), transparent);
+  }
+  header h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.3px; }
+  header h1 .grad { color: var(--accent); }
+  header p { margin: 4px 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  header code {
+    font-family: Consolas, monospace; color: var(--accent-2);
+    background: rgba(226,164,92,0.10); padding: 1px 6px; border-radius: 5px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 26px 0; }
+  .tab {
+    border: 1px solid var(--line); background: var(--panel); color: var(--text);
+    border-radius: 999px; padding: 8px 16px; font-size: 13.5px; font-weight: 600;
+    cursor: pointer; transition: all .15s;
+  }
+  .tab:hover { border-color: var(--accent); color: var(--accent); }
+  .tab.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #ui { margin: 14px 26px 40px; background: #fff; border-radius: 12px; overflow: hidden; min-height: 60vh; }
+  #offline {
+    display: none; margin: 14px 26px; padding: 14px 18px;
+    border: 1px solid rgba(226,164,92,0.5); background: rgba(226,164,92,0.10);
+    border-radius: 10px; color: var(--text); font-size: 13.5px; line-height: 1.55;
+  }
+  footer { padding: 0 26px 26px; color: var(--muted); font-size: 12px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="grad">TeaShop</span> API — Swagger</h1>
+  <p>Документация всех микросервисов. Запросы идут через <b>API Gateway</b>: <code>http://localhost:8080</code> —
+     выберите сервис, нажмите <b>Authorize</b> и вставьте access-токен (<code>Authorization: Bearer …</code>,
+     полученный в <code>POST /api/auth/login</code>), затем <b>Try it out</b>.</p>
+  <p>Спецификации OpenAPI 3.0: <code>/swagger/user-service.yaml</code> и т.д. — их можно открыть и отдельно.</p>
+</header>
+
+<div class="tabs" id="tabs"></div>
+
+<div id="offline">
+  Swagger UI подгружается с CDN (unpkg.com) — при отсутствии сети интерфейс не загрузится.
+  Сами спецификации остаются доступными по адресам <code>/swagger/&lt;service&gt;.yaml</code>
+  и открываются в любом редакторе OpenAPI (VS Code, Postman, Redoc).
+</div>
+
+<div id="ui"></div>
+
+<footer>TeaShop · docs · Swagger UI 5 · спецификации OpenAPI 3.0.3</footer>
+
+<script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+<script>
+(function () {
+  var specs = [
+    { id: "user-service",     title: "user-service (8081)" },
+    { id: "catalog-service",  title: "catalog-service (8082)" },
+    { id: "cart-service",     title: "cart-service (8083)" },
+    { id: "order-service",    title: "order-service (8084)" },
+    { id: "payment-service",  title: "payment-service (8085)" },
+    { id: "review-service",   title: "review-service (8086)" }
+  ];
+
+  var tabsBox = document.getElementById("tabs");
+  var uiBox = document.getElementById("ui");
+
+  if (typeof SwaggerUIBundle === "undefined") {
+    document.getElementById("offline").style.display = "block";
+    uiBox.style.display = "none";
+    return;
+  }
+
+  function load(id) {
+    Array.prototype.forEach.call(tabsBox.children, function (b) {
+      b.classList.toggle("active", b.dataset.id === id);
+    });
+    if (history.replaceState) history.replaceState(null, "", "#" + id);
+    uiBox.innerHTML = "";
+    SwaggerUIBundle({
+      url: id + ".yaml",
+      dom_id: "#ui",
+      deepLinking: true,
+      tryItOutEnabled: true,
+      docExpansion: "list",
+      defaultModelsExpandDepth: 2,
+      persistAuthorization: true
+    });
+  }
+
+  specs.forEach(function (s, i) {
+    var b = document.createElement("button");
+    b.className = "tab";
+    b.textContent = s.title;
+    b.dataset.id = s.id;
+    b.addEventListener("click", function () { load(s.id); });
+    tabsBox.appendChild(b);
+  });
+
+  var initial = (location.hash || "").replace("#", "");
+  var valid = specs.some(function (s) { return s.id === initial; });
+  load(valid ? initial : specs[0].id);
+})();
+</script>
+</body>
+</html>

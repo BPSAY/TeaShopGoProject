@@ -1,0 +1,15 @@
+.env
+*.log
+.DS_Store
+.idea/
+.vscode/
+**/bin/
+**/tmp/
+
+# Go build artifacts and caches
+*.exe
+*.exe~
+**/*.test
+**/*.out
+.gocache/
+.gotmp/
